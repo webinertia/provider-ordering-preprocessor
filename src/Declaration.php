@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * This file is part of the Webware Provider Ordering Preprocessor package.
+ *
+ * Copyright (c) 2026 Joey Smith <jsmith@webinertia.net>
+ * and contributors.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace Webware\ProviderOrdering;
+
+/**
+ * One ordering requirement read from a provider.
+ *
+ * A class-string is stored rather than a resolved reference, because the target is often
+ * a provider the host application does not install, and a missing target is ignored
+ * rather than reported.
+ *
+ * @internal
+ */
+final class Declaration
+{
+    /** @param class-string $target */
+    public function __construct(
+        public readonly Relation $relation,
+        public readonly string $target,
+    ) {}
+}

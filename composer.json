@@ -1,0 +1,64 @@
+{
+    "name": "webware/webware-provider-ordering-preprocessor",
+    "description": "Declares config provider ordering on the provider itself, as a pre-processor for laminas/laminas-config-aggregator",
+    "license": "BSD-3-Clause",
+    "keywords": [
+        "webware",
+        "mezzio",
+        "laminas",
+        "config-aggregator",
+        "config-provider"
+    ],
+    "authors": [
+        {
+            "name": "Joey Smith",
+            "email": "jsmith@webinertia.net",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "~8.4.1 || ~8.5.0 || ~8.6.0"
+    },
+    "require-dev": {
+        "infection/infection": "^0.35.0",
+        "laminas/laminas-config-aggregator": "^1.21",
+        "phpbench/phpbench": "^1.7",
+        "phpunit/phpunit": "^13.4.4",
+        "roave/backward-compatibility-check": "^8.21.0",
+        "roave/security-advisories": "dev-master",
+        "webware/webware-tools": "^1.1.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webware\\ProviderOrdering\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "WebwareTest\\ProviderOrdering\\": "test/unit/",
+            "WebwareTestIntegration\\ProviderOrdering\\": "test/integration/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.4.99"
+        },
+        "allow-plugins": {
+            "infection/extension-installer": true,
+            "laminas/laminas-component-installer": true
+        },
+        "github-protocols": [
+            "https"
+        ]
+    },
+    "scripts": {
+        "test": "phpunit --no-coverage --colors=always --testsuite \"unit test\"",
+        "test-coverage": "phpunit --colors=always --coverage-clover clover.xml --coverage-text",
+        "test-integration": "phpunit --no-coverage --colors=always --testsuite \"integration test\"",
+        "mutation-test": "infection",
+        "test-all": "@test && @test-integration && @mutation-test"
+    }
+}
