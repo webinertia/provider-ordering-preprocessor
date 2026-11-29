@@ -22,6 +22,7 @@ use Webware\ProviderOrdering\DeclarationReader;
 use Webware\ProviderOrdering\ProviderReference;
 use WebwareTest\ProviderOrdering\TestAssets\PlainProvider;
 
+use function get_debug_type;
 use function spl_object_id;
 
 #[CoversClass(ProviderReference::class)]
@@ -37,18 +38,6 @@ final class ProviderReferenceTest extends TestCase
     }
 
     #[Test]
-    public function anInstanceIsLabelledWithItsClass(): void
-    {
-        // The label must be usable in an error message, so it is the class name rather
-        // than something derived from the object.
-        $provider  = new PlainProvider();
-        $reference = ProviderReference::of($provider);
-
-        static::assertSame($provider::class, $reference->label);
-        static::assertSame($provider::class, $reference->class);
-    }
-
-    #[Test]
     public function aClosureIsLabelledAsAClosure(): void
     {
         // A closure is an object, so it names its runtime class. It still carries no
@@ -59,6 +48,18 @@ final class ProviderReferenceTest extends TestCase
         static::assertSame('Closure', $reference->label);
         static::assertSame('Closure', $reference->class);
         static::assertSame([], DeclarationReader::read(static fn(): array => []));
+    }
+
+    #[Test]
+    public function anInstanceIsLabelledWithItsClass(): void
+    {
+        // The label must be usable in an error message, so it is the class name rather
+        // than something derived from the object.
+        $provider  = new PlainProvider();
+        $reference = ProviderReference::of($provider);
+
+        static::assertSame($provider::class, $reference->label);
+        static::assertSame($provider::class, $reference->class);
     }
 
     #[Test]
