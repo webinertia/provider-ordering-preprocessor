@@ -1,4 +1,4 @@
-﻿# webware/webware-provider-ordering-preprocessor: Copilot Agent Instructions
+# webware/provider-ordering-preprocessor: Copilot Agent Instructions
 
 ## Read this before acting: fleet working agreements
 

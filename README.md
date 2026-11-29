@@ -1,11 +1,11 @@
-# webware/webware-provider-ordering-preprocessor
+# webware/provider-ordering-preprocessor
 
-[![PHP Version](https://img.shields.io/packagist/php-v/webware/webware-provider-ordering-preprocessor)](https://packagist.org/packages/webware/webware-provider-ordering-preprocessor)
-[![Latest Version](https://img.shields.io/packagist/v/webware/webware-provider-ordering-preprocessor)](https://packagist.org/packages/webware/webware-provider-ordering-preprocessor)
-[![License](https://img.shields.io/github/license/webinertia/webware-provider-ordering-preprocessor)](LICENSE)
-[![Continuous Integration](https://github.com/webinertia/webware-provider-ordering-preprocessor/actions/workflows/required/webinertia/.github/.github/workflows/continuous-integration.yml/badge.svg)](https://github.com/webinertia/webware-provider-ordering-preprocessor/actions/workflows/required/webinertia/.github/.github/workflows/continuous-integration.yml)
-[![codecov](https://codecov.io/gh/webinertia/webware-provider-ordering-preprocessor/graph/badge.svg)](https://codecov.io/gh/webinertia/webware-provider-ordering-preprocessor)
-[![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fwebinertia%2Fwebware-provider-ordering-preprocessor%2F1.0.x)](https://dashboard.stryker-mutator.io/reports/github.com/webinertia/webware-provider-ordering-preprocessor/1.0.x)
+[![PHP Version](https://img.shields.io/packagist/php-v/webware/provider-ordering-preprocessor)](https://packagist.org/packages/webware/provider-ordering-preprocessor)
+[![Latest Version](https://img.shields.io/packagist/v/webware/provider-ordering-preprocessor)](https://packagist.org/packages/webware/provider-ordering-preprocessor)
+[![License](https://img.shields.io/github/license/webinertia/provider-ordering-preprocessor)](LICENSE)
+[![Continuous Integration](https://github.com/webinertia/provider-ordering-preprocessor/actions/workflows/required/webinertia/.github/.github/workflows/continuous-integration.yml/badge.svg)](https://github.com/webinertia/provider-ordering-preprocessor/actions/workflows/required/webinertia/.github/.github/workflows/continuous-integration.yml)
+[![codecov](https://codecov.io/gh/webinertia/provider-ordering-preprocessor/graph/badge.svg)](https://codecov.io/gh/webinertia/provider-ordering-preprocessor)
+[![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fwebinertia%2Fprovider-ordering-preprocessor%2F1.0.x)](https://dashboard.stryker-mutator.io/reports/github.com/webinertia/provider-ordering-preprocessor/1.0.x)
 
 Lets a config provider declare its own position in the list, as a pre-processor for
 `laminas/laminas-config-aggregator`. Nothing in that package is modified or replaced.

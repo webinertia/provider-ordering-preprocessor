@@ -1,5 +1,5 @@
 {
-    "name": "webware/webware-provider-ordering-preprocessor",
+    "name": "webware/provider-ordering-preprocessor",
     "description": "Declares config provider ordering on the provider itself, as a pre-processor for laminas/laminas-config-aggregator",
     "license": "BSD-3-Clause",
     "keywords": [
