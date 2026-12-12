@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * This file is part of the Webware Provider Ordering Preprocessor package.
+ * This file is part of the Webware ConfigManager Provider Ordering package.
  *
  * Copyright (c) 2026 Joey Smith <jsmith@webinertia.net>
  * and contributors.
@@ -12,7 +12,7 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Webware\ProviderOrdering\Exception;
+namespace Webware\ConfigManager\Exception;
 
 /** @api */
 interface ExceptionInterface {}

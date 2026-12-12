@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * This file is part of the Webware Provider Ordering Preprocessor package.
+ * This file is part of the Webware ConfigManager Provider Ordering package.
  *
  * Copyright (c) 2026 Joey Smith <jsmith@webinertia.net>
  * and contributors.
@@ -12,24 +12,24 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace WebwareTest\ProviderOrdering;
+namespace WebwareTest\ConfigManagerProviderOrdering;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Webware\ProviderOrdering\Declaration;
-use Webware\ProviderOrdering\DeclarationReader;
-use Webware\ProviderOrdering\OrderGraph;
-use Webware\ProviderOrdering\PositionIndex;
-use Webware\ProviderOrdering\ProviderOrderResolver;
-use WebwareTest\ProviderOrdering\TestAssets\BaseKeyProvider;
-use WebwareTest\ProviderOrdering\TestAssets\EarlyProvider;
-use WebwareTest\ProviderOrdering\TestAssets\LateProvider;
-use WebwareTest\ProviderOrdering\TestAssets\MultiTargetProvider;
-use WebwareTest\ProviderOrdering\TestAssets\OtherPlainProvider;
-use WebwareTest\ProviderOrdering\TestAssets\PlainProvider;
-use WebwareTest\ProviderOrdering\TestAssets\WinningProvider;
+use Webware\ConfigManager\Provider\Declaration;
+use Webware\ConfigManager\Provider\DeclarationReader;
+use Webware\ConfigManager\Provider\OrderGraph;
+use Webware\ConfigManager\Provider\PositionIndex;
+use Webware\ConfigManager\Provider\ProviderOrderResolver;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\BaseKeyProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\EarlyProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\LateProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\MultiTargetProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\OtherPlainProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\PlainProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\WinningProvider;
 
 use function array_values;
 

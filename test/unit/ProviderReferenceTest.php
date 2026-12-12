@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * This file is part of the Webware Provider Ordering Preprocessor package.
+ * This file is part of the Webware ConfigManager Provider Ordering package.
  *
  * Copyright (c) 2026 Joey Smith <jsmith@webinertia.net>
  * and contributors.
@@ -12,15 +12,15 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace WebwareTest\ProviderOrdering;
+namespace WebwareTest\ConfigManagerProviderOrdering;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use stdClass;
-use Webware\ProviderOrdering\DeclarationReader;
-use Webware\ProviderOrdering\ProviderReference;
-use WebwareTest\ProviderOrdering\TestAssets\PlainProvider;
+use Webware\ConfigManager\Provider\DeclarationReader;
+use Webware\ConfigManager\Provider\ProviderReference;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\PlainProvider;
 
 use function get_debug_type;
 use function spl_object_id;

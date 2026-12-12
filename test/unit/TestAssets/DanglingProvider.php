@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * This file is part of the Webware Provider Ordering Preprocessor package.
+ * This file is part of the Webware ConfigManager Provider Ordering package.
  *
  * Copyright (c) 2026 Joey Smith <jsmith@webinertia.net>
  * and contributors.
@@ -12,10 +12,10 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace WebwareTest\ProviderOrdering\TestAssets;
+namespace WebwareTest\ConfigManagerProviderOrdering\TestAssets;
 
 use Not\A\Real\Provider;
-use Webware\ProviderOrdering\Attribute\LoadAfter;
+use Webware\ConfigManager\Attribute\LoadAfter;
 
 /** Names a provider that is deliberately not installed. */
 #[LoadAfter(Provider::class)]

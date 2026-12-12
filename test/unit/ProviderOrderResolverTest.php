@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * This file is part of the Webware Provider Ordering Preprocessor package.
+ * This file is part of the Webware ConfigManager Provider Ordering package.
  *
  * Copyright (c) 2026 Joey Smith <jsmith@webinertia.net>
  * and contributors.
@@ -12,29 +12,29 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace WebwareTest\ProviderOrdering;
+namespace WebwareTest\ConfigManagerProviderOrdering;
 
 use Not\A\Real\Provider;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Webware\ProviderOrdering\Declaration;
-use Webware\ProviderOrdering\DeclarationReader;
-use Webware\ProviderOrdering\Exception;
-use Webware\ProviderOrdering\OrderGraph;
-use Webware\ProviderOrdering\PositionIndex;
-use Webware\ProviderOrdering\ProviderOrderResolver;
-use WebwareTest\ProviderOrdering\TestAssets\ConfigProvider;
-use WebwareTest\ProviderOrdering\TestAssets\CycleAProvider;
-use WebwareTest\ProviderOrdering\TestAssets\CycleBProvider;
-use WebwareTest\ProviderOrdering\TestAssets\DanglingProvider;
-use WebwareTest\ProviderOrdering\TestAssets\EarlyProvider;
-use WebwareTest\ProviderOrdering\TestAssets\LateProvider;
-use WebwareTest\ProviderOrdering\TestAssets\MultiTargetProvider;
-use WebwareTest\ProviderOrdering\TestAssets\OtherPlainProvider;
-use WebwareTest\ProviderOrdering\TestAssets\PlainProvider;
-use WebwareTest\ProviderOrdering\TestAssets\SelfBeforeProvider;
-use WebwareTest\ProviderOrdering\TestAssets\SelfReferencingProvider;
+use Webware\ConfigManager\Exception;
+use Webware\ConfigManager\Provider\Declaration;
+use Webware\ConfigManager\Provider\DeclarationReader;
+use Webware\ConfigManager\Provider\OrderGraph;
+use Webware\ConfigManager\Provider\PositionIndex;
+use Webware\ConfigManager\Provider\ProviderOrderResolver;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\ConfigProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\CycleAProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\CycleBProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\DanglingProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\EarlyProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\LateProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\MultiTargetProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\OtherPlainProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\PlainProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\SelfBeforeProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\SelfReferencingProvider;
 
 use function is_callable;
 

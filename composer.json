@@ -1,6 +1,6 @@
 {
-    "name": "webware/provider-ordering-preprocessor",
-    "description": "Declares config provider ordering on the provider itself, as a pre-processor for laminas/laminas-config-aggregator",
+    "name": "webware/webware-configmanager-provider-ordering",
+    "description": "Config provider ordering declared on the provider itself, shared by webware-configmanager and laminas/laminas-config-aggregator",
     "license": "BSD-3-Clause",
     "keywords": [
         "webware",
@@ -30,13 +30,13 @@
     },
     "autoload": {
         "psr-4": {
-            "Webware\\ProviderOrdering\\": "src/"
+            "Webware\\ConfigManager\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "WebwareTest\\ProviderOrdering\\": "test/unit/",
-            "WebwareTestIntegration\\ProviderOrdering\\": "test/integration/"
+            "WebwareTest\\ConfigManagerProviderOrdering\\": "test/unit/",
+            "WebwareTestIntegration\\ConfigManagerProviderOrdering\\": "test/integration/"
         }
     },
     "minimum-stability": "dev",

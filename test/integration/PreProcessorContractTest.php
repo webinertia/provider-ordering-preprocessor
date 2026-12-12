@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * This file is part of the Webware Provider Ordering Preprocessor package.
+ * This file is part of the Webware ConfigManager Provider Ordering package.
  *
  * Copyright (c) 2026 Joey Smith <jsmith@webinertia.net>
  * and contributors.
@@ -12,22 +12,22 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace WebwareTestIntegration\ProviderOrdering;
+namespace WebwareTestIntegration\ConfigManagerProviderOrdering;
 
 use Laminas\ConfigAggregator\ConfigAggregator as LaminasConfigAggregator;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Webware\ProviderOrdering\Declaration;
-use Webware\ProviderOrdering\DeclarationReader;
-use Webware\ProviderOrdering\Exception;
-use Webware\ProviderOrdering\OrderGraph;
-use Webware\ProviderOrdering\PositionIndex;
-use Webware\ProviderOrdering\ProviderOrderResolver;
-use WebwareTest\ProviderOrdering\TestAssets\BaseKeyProvider;
-use WebwareTest\ProviderOrdering\TestAssets\CycleAProvider;
-use WebwareTest\ProviderOrdering\TestAssets\CycleBProvider;
-use WebwareTest\ProviderOrdering\TestAssets\WinningProvider;
+use Webware\ConfigManager\Exception;
+use Webware\ConfigManager\Provider\Declaration;
+use Webware\ConfigManager\Provider\DeclarationReader;
+use Webware\ConfigManager\Provider\OrderGraph;
+use Webware\ConfigManager\Provider\PositionIndex;
+use Webware\ConfigManager\Provider\ProviderOrderResolver;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\BaseKeyProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\CycleAProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\CycleBProvider;
+use WebwareTest\ConfigManagerProviderOrdering\TestAssets\WinningProvider;
 
 /**
  * Asserts the whole point of this package: the ordering is available to a stock

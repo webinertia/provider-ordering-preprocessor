@@ -1,20 +1,22 @@
-# webware/provider-ordering-preprocessor
+# webware/webware-configmanager-provider-ordering
 
-[![PHP Version](https://img.shields.io/packagist/php-v/webware/provider-ordering-preprocessor)](https://packagist.org/packages/webware/provider-ordering-preprocessor)
-[![Latest Version](https://img.shields.io/packagist/v/webware/provider-ordering-preprocessor)](https://packagist.org/packages/webware/provider-ordering-preprocessor)
-[![License](https://img.shields.io/github/license/webinertia/provider-ordering-preprocessor)](LICENSE)
-[![Continuous Integration](https://github.com/webinertia/provider-ordering-preprocessor/actions/workflows/required/webinertia/.github/.github/workflows/continuous-integration.yml/badge.svg)](https://github.com/webinertia/provider-ordering-preprocessor/actions/workflows/required/webinertia/.github/.github/workflows/continuous-integration.yml)
-[![codecov](https://codecov.io/gh/webinertia/provider-ordering-preprocessor/graph/badge.svg)](https://codecov.io/gh/webinertia/provider-ordering-preprocessor)
-[![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fwebinertia%2Fprovider-ordering-preprocessor%2F1.0.x)](https://dashboard.stryker-mutator.io/reports/github.com/webinertia/provider-ordering-preprocessor/1.0.x)
+[![PHP Version](https://img.shields.io/packagist/php-v/webware/webware-configmanager-provider-ordering)](https://packagist.org/packages/webware/webware-configmanager-provider-ordering)
+[![Latest Version](https://img.shields.io/packagist/v/webware/webware-configmanager-provider-ordering)](https://packagist.org/packages/webware/webware-configmanager-provider-ordering)
+[![License](https://img.shields.io/github/license/webinertia/webware-configmanager-provider-ordering)](LICENSE)
+[![Continuous Integration](https://github.com/webinertia/webware-configmanager-provider-ordering/actions/workflows/required/webinertia/.github/.github/workflows/continuous-integration.yml/badge.svg)](https://github.com/webinertia/webware-configmanager-provider-ordering/actions/workflows/required/webinertia/.github/.github/workflows/continuous-integration.yml)
+[![codecov](https://codecov.io/gh/webinertia/webware-configmanager-provider-ordering/graph/badge.svg)](https://codecov.io/gh/webinertia/webware-configmanager-provider-ordering)
+[![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fwebinertia%2Fwebware-configmanager-provider-ordering%2F2.0.x)](https://dashboard.stryker-mutator.io/reports/github.com/webinertia/webware-configmanager-provider-ordering/2.0.x)
 
-Lets a config provider declare its own position in the list, as a pre-processor for
-`laminas/laminas-config-aggregator`. Nothing in that package is modified or replaced.
+Lets a config provider declare its own position in the list. The classes ship under the `Webware\ConfigManager`
+namespace, so one implementation serves both consumers: `webware/webware-configmanager`, which requires this package,
+and a plain `laminas/laminas-config-aggregator` application, which uses the resolver as a pre-processor. Nothing in
+laminas is modified or replaced.
 
 For an application already using the aggregator, the whole change is one argument:
 
 ```php
 use Laminas\ConfigAggregator\ConfigAggregator;
-use Webware\ProviderOrdering\ProviderOrderResolver;
+use Webware\ConfigManager\Provider\ProviderOrderResolver;
 
 $aggregator = new ConfigAggregator(
     providers     : $providers,
@@ -35,14 +37,14 @@ install, which is either forgotten or silently undone by the next install.
 The package that needs to override something says so on itself:
 
 ```php
-use Webware\ProviderOrdering\Attribute\LoadAfter;
+use Webware\ConfigManager\Attribute\LoadAfter;
 
 #[LoadAfter(LaminasViewConfigProvider::class)]
 final class ConfigProvider
 {
     public function __invoke(): array
     {
-        return ['view_helpers' => [ /* ... */ ]];
+        return ['view_helpers' => [/* ... */]];
     }
 }
 ```
@@ -54,7 +56,7 @@ present, and `LoadBefore` may be repeated.
 
 | Situation | Behaviour |
 |---|---|
-| No provider declares anything | The list comes back exactly as given, so adding the pre-processor changes nothing |
+| No provider declares anything | The list comes back exactly as given, so adding the resolver changes nothing |
 | Some providers declare, others do not | The declarations are honoured and every undeclared provider keeps its relative position |
 | A declaration names a class the application does not install | Ignored, because a package cannot know which of its peers the host installed |
 | Declarations loop | `Exception\InvalidArgumentException` naming the participants, rather than silently picking a winner |
@@ -71,6 +73,25 @@ decides the order that merging then honours. It is the only extension point that
 enough, and using it means this package adds no constructor argument, no required wiring and
 no change of behaviour for anyone who does not opt in.
 
+## The shared namespace
+
+The classes here are the ones `webware-configmanager` shipped under the same names up to 1.0:
+
+| Namespace | Contents |
+|---|---|
+| `Webware\ConfigManager\Attribute` | `LoadAfter`, `LoadBefore` |
+| `Webware\ConfigManager\Provider` | `ProviderOrderResolver`, `DeclarationReader`, `Declaration`, `OrderGraph`, `PositionIndex`, `ProviderReference`, `Relation` |
+| `Webware\ConfigManager\Exception` | `ExceptionInterface`, `InvalidArgumentException` |
+
+Composer resolves a PSR-4 prefix from the dependent package first, and from the dependency when the dependent has no
+file for that class. `webware-configmanager` 2.0 therefore deletes its copies and requires this package, and both
+package sets resolve without a name collision. An application changes nothing: it keeps using
+`Webware\ConfigManager\Provider\ProviderOrderResolver`.
+
+The two `Attribute` classes and the two `Exception` classes are metadata and value types, and they are declared in both
+packages on purpose. Reflection matches an attribute by its declared class name, so one name cannot stand in for the
+other, and an application that already declares the attribute keeps working either way.
+
 ## Requirements
 
 - PHP 8.4, 8.5 or 8.6.
@@ -83,6 +104,6 @@ configuration, so it registers nothing into the list it exists to order.
 
 ## Attribution
 
-Extracted from `webware/webware-configmanager`, where the ordering was developed and is
-still in use. Both are BSD-3-Clause; the copyright notice and licence text are in
-[LICENSE.md](LICENSE.md).
+The ordering was developed in `webware/webware-configmanager` and lived there until 2.0, when it moved here so both
+consumers could share one implementation. Both packages are BSD-3-Clause; the copyright notice and licence text are in
+[LICENSE](LICENSE).
