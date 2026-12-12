@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/github/license/webinertia/webware-configmanager-provider-ordering)](LICENSE)
 [![Continuous Integration](https://github.com/webinertia/webware-configmanager-provider-ordering/actions/workflows/required/webinertia/.github/.github/workflows/continuous-integration.yml/badge.svg)](https://github.com/webinertia/webware-configmanager-provider-ordering/actions/workflows/required/webinertia/.github/.github/workflows/continuous-integration.yml)
 [![codecov](https://codecov.io/gh/webinertia/webware-configmanager-provider-ordering/graph/badge.svg)](https://codecov.io/gh/webinertia/webware-configmanager-provider-ordering)
-[![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fwebinertia%2Fwebware-configmanager-provider-ordering%2F2.0.x)](https://dashboard.stryker-mutator.io/reports/github.com/webinertia/webware-configmanager-provider-ordering/2.0.x)
+[![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fwebinertia%2Fwebware-configmanager-provider-ordering%2F1.0.x)](https://dashboard.stryker-mutator.io/reports/github.com/webinertia/webware-configmanager-provider-ordering/1.0.x)
 
 Lets a config provider declare its own position in the list. The classes ship under the `Webware\ConfigManager`
 namespace, so one implementation serves both consumers: `webware/webware-configmanager`, which requires this package,
@@ -75,7 +75,7 @@ no change of behaviour for anyone who does not opt in.
 
 ## The shared namespace
 
-The classes here are the ones `webware-configmanager` shipped under the same names up to 1.0:
+The classes here are the ones `webware-configmanager` also ships under the same names:
 
 | Namespace | Contents |
 |---|---|
@@ -84,7 +84,7 @@ The classes here are the ones `webware-configmanager` shipped under the same nam
 | `Webware\ConfigManager\Exception` | `ExceptionInterface`, `InvalidArgumentException` |
 
 Composer resolves a PSR-4 prefix from the dependent package first, and from the dependency when the dependent has no
-file for that class. `webware-configmanager` 2.0 therefore deletes its copies and requires this package, and both
+file for that class. `webware-configmanager` deletes its copies in its next major and requires this package instead, and both
 package sets resolve without a name collision. An application changes nothing: it keeps using
 `Webware\ConfigManager\Provider\ProviderOrderResolver`.
 
@@ -104,6 +104,6 @@ configuration, so it registers nothing into the list it exists to order.
 
 ## Attribution
 
-The ordering was developed in `webware/webware-configmanager` and lived there until 2.0, when it moved here so both
+The ordering was developed in `webware/webware-configmanager` and moved here so both
 consumers could share one implementation. Both packages are BSD-3-Clause; the copyright notice and licence text are in
 [LICENSE](LICENSE).
