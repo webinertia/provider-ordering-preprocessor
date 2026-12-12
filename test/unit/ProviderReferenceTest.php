@@ -33,8 +33,10 @@ final class ProviderReferenceTest extends TestCase
     {
         $reference = ProviderReference::of(PlainProvider::class);
 
+        static::assertSame(PlainProvider::class, $reference->value);
         static::assertSame(PlainProvider::class, $reference->label);
         static::assertSame(PlainProvider::class, $reference->class);
+        static::assertSame('class:' . PlainProvider::class, $reference->identity);
     }
 
     #[Test]
@@ -48,6 +50,22 @@ final class ProviderReferenceTest extends TestCase
         static::assertSame('Closure', $reference->label);
         static::assertSame('Closure', $reference->class);
         static::assertSame([], DeclarationReader::read(static fn(): array => []));
+    }
+
+    #[Test]
+    public function anInstanceIsIdentifiedByObjectHandleSoTwoInstancesAreDistinct(): void
+    {
+        $provider  = new PlainProvider();
+        $reference = ProviderReference::of($provider);
+
+        static::assertSame($provider, $reference->value);
+        static::assertSame(
+            'object:' . PlainProvider::class . ':' . spl_object_id($provider),
+            $reference->identity,
+        );
+
+        $other = ProviderReference::of(new PlainProvider());
+        static::assertNotSame($reference->identity, $other->identity);
     }
 
     #[Test]
@@ -79,6 +97,20 @@ final class ProviderReferenceTest extends TestCase
 
             static::assertSame(get_debug_type($value), $reference->label);
             static::assertNull($reference->class);
+        }
+    }
+
+    #[Test]
+    public function aValueThatIsNotAStringOrObjectHasNoIdentity(): void
+    {
+        // No identity is what the aggregator's duplicate check means by skipping a value:
+        // it only compares class-strings and objects, so anything else can never be a
+        // duplicate. Inventing an identity here rejected distinct array callables.
+        foreach ([[], 7, null] as $value) {
+            $reference = ProviderReference::of($value);
+
+            static::assertNull($reference->identity);
+            static::assertSame(get_debug_type($value), $reference->label);
         }
     }
 
