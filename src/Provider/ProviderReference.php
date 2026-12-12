@@ -29,7 +29,7 @@ use function spl_object_id;
  * The identity and the label are classified alongside so that an error message and a
  * duplicate check can never disagree about what the caller actually supplied.
  *
- * @internal
+ * @api
  */
 final class ProviderReference
 {
